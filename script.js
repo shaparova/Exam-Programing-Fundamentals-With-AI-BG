@@ -26,6 +26,60 @@ const chart = $('chart');
 const tooltip = $('tooltip');
 const ns = 'http://www.w3.org/2000/svg';
 const symbols = { USD: '$', EUR: '€', BGN: 'лв', GBP: '£' };
+const languagePicker = $('language-picker');
+const languageToggle = $('language-toggle');
+const languageOptions = $('language-options');
+const languageButtons = [...languageOptions.querySelectorAll('button')];
+
+function closeLanguageOptions() {
+  languageOptions.hidden = true;
+  languageToggle.setAttribute('aria-expanded', 'false');
+}
+
+$('language').hidden = true;
+languagePicker.hidden = false;
+$('language-label').htmlFor = 'language-toggle';
+languageToggle.addEventListener('click', () => {
+  const opening = languageOptions.hidden;
+  languageOptions.hidden = !opening;
+  languageToggle.setAttribute('aria-expanded', String(opening));
+});
+languageToggle.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    languageOptions.hidden = false;
+    languageToggle.setAttribute('aria-expanded', 'true');
+    languageButtons[event.key === 'ArrowDown' ? 0 : languageButtons.length - 1].focus();
+  }
+});
+languageButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    $('language').value = button.dataset.language;
+    $('language').dispatchEvent(new Event('input', { bubbles: true }));
+    closeLanguageOptions();
+    languageToggle.focus();
+  });
+  button.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      languageButtons[(index + direction + languageButtons.length) % languageButtons.length].focus();
+    }
+  });
+});
+languagePicker.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !languageOptions.hidden) {
+    event.preventDefault();
+    closeLanguageOptions();
+    languageToggle.focus();
+  }
+});
+languagePicker.addEventListener('focusout', (event) => {
+  if (!languagePicker.contains(event.relatedTarget)) closeLanguageOptions();
+});
+document.addEventListener('click', (event) => {
+  if (!languagePicker.contains(event.target)) closeLanguageOptions();
+});
 
 function svgElement(name, attributes, text) {
   const element = document.createElementNS(ns, name);
@@ -99,6 +153,10 @@ function update() {
   const language = $('language').value;
   const text = translations[language];
   document.documentElement.lang = language;
+  const selectedLanguage = languageButtons.find((button) => button.dataset.language === language);
+  $('selected-language').textContent = selectedLanguage.querySelector('span').textContent;
+  $('selected-flag').src = selectedLanguage.querySelector('img').src;
+  languageButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === selectedLanguage)));
   document.querySelectorAll('[data-text]').forEach((element) => { element.textContent = text[element.dataset.text]; });
   document.querySelectorAll('.currency-symbol').forEach((element) => { element.textContent = symbols[$('currency').value]; });
 

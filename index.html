@@ -17,11 +17,22 @@
 
       <form class="settings panel" id="settings">
         <div class="field">
-          <label for="language" data-text="language">Language</label>
+          <label id="language-label" for="language" data-text="language">Language</label>
           <select id="language">
-            <option value="en">🇺🇸 English</option>
-            <option value="bg">🇧🇬 Български</option>
+            <option value="en">English</option>
+            <option value="bg">Български</option>
           </select>
+          <div class="language-picker" id="language-picker" hidden>
+            <button type="button" class="language-toggle" id="language-toggle" aria-expanded="false" aria-controls="language-options" aria-labelledby="language-label selected-language">
+              <img id="selected-flag" src="flag-us.svg" alt="">
+              <span id="selected-language">English</span>
+              <svg class="language-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <ul class="language-options" id="language-options" aria-labelledby="language-label" hidden>
+              <li><button type="button" data-language="en" aria-pressed="true"><img src="flag-us.svg" alt=""><span lang="en">English</span></button></li>
+              <li><button type="button" data-language="bg" aria-pressed="false"><img src="flag-bg.svg" alt=""><span lang="bg">Български</span></button></li>
+            </ul>
+          </div>
         </div>
         <div class="field">
           <label for="currency" data-text="currency">Currency</label>
