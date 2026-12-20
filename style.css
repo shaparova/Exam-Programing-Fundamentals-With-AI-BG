@@ -64,6 +64,57 @@ body {
   font: inherit;
 }
 .settings select { cursor: pointer; }
+.settings select[hidden] { display: none; }
+.language-picker { position: relative; margin-top: 9px; }
+.language-picker[hidden], .language-options[hidden] { display: none; }
+.language-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #465366;
+  border-radius: 6px;
+  background: #2b394b;
+  color: #f0f3f7;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.language-toggle img, .language-options img { width: 18px; height: 12px; object-fit: fill; flex: none; }
+.language-chevron { width: 12px; height: 12px; margin-left: auto; color: #cbd4e0; }
+.language-options {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid #465366;
+  border-radius: 6px;
+  background: #2b394b;
+  box-shadow: 0 4px 12px #10192766;
+}
+.language-options button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #f0f3f7;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.language-options button:hover, .language-options button:focus-visible, .language-options button[aria-pressed="true"] { background: #435266; }
+.language-toggle:focus-visible { outline: 2px solid #aebfd1; outline-offset: 2px; }
 .settings input:focus, .settings select:focus { border-color: #9eafc2; }
 .settings input[type="date"] { font-size: 12px; }
 .money-input { position: relative; }
@@ -140,7 +191,8 @@ body {
   .brand { margin-bottom: 16px; }
   .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 15px; }
   .field + .field { margin-top: 0; }
-  .settings select, .settings input { height: 44px; font-size: 16px; }
+  .settings select, .settings input, .language-toggle { height: 44px; font-size: 16px; }
+  .language-options button { min-height: 44px; font-size: 16px; }
   .money-input span { top: 14px; }
   .error { grid-column: 1 / -1; margin: 0; }
   .overview { padding: 15px; }
