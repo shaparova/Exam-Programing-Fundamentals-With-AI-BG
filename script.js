@@ -25,7 +25,7 @@ const $ = (id) => document.getElementById(id);
 const chart = $('chart');
 const tooltip = $('tooltip');
 const ns = 'http://www.w3.org/2000/svg';
-const symbols = { USD: '$', EUR: '€', GBP: '£' };
+const symbols = { USD: '$', EUR: '€' };
 const languagePicker = $('language-picker');
 const languageToggle = $('language-toggle');
 const languageOptions = $('language-options');
