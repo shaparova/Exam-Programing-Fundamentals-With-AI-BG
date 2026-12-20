@@ -83,11 +83,12 @@ function drawChart(months, prospects, leads, customers, text) {
       const targetBounds = target.getBoundingClientRect();
       const x = event.clientX || targetBounds.right;
       const yPosition = event.clientY || targetBounds.top;
-      tooltip.style.left = `${Math.max(0, Math.min(bounds.width - 100, x - bounds.left + 8))}px`;
+      tooltip.style.left = `${chart.parentElement.scrollLeft + Math.max(0, Math.min(bounds.width - 100, x - bounds.left + 8))}px`;
       tooltip.style.top = `${Math.max(0, Math.min(bounds.height - 65, yPosition - bounds.top - 25))}px`;
       tooltip.hidden = false;
     };
     target.addEventListener('pointermove', show);
+    target.addEventListener('pointerdown', show);
     target.addEventListener('pointerleave', () => { tooltip.hidden = true; });
     target.addEventListener('focus', show);
     target.addEventListener('blur', () => { tooltip.hidden = true; });

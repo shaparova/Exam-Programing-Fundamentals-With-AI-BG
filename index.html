@@ -16,31 +16,38 @@
       </a>
 
       <form class="settings panel" id="settings">
-        <label for="language" data-text="language">Language</label>
-        <select id="language">
-          <option value="en">🇺🇸 English</option>
-          <option value="bg">🇧🇬 Български</option>
-        </select>
-
-        <label for="currency" data-text="currency">Currency</label>
-        <select id="currency">
-          <option value="USD">$ US Dollar</option>
-          <option value="EUR">€ Euro</option>
-          <option value="BGN">лв Bulgarian Lev</option>
-          <option value="GBP">£ British Pound</option>
-        </select>
-
-        <label for="start" data-text="campaignStart">Campaign Start</label>
-        <input id="start" type="date" value="2026-05-08" required>
-
-        <label for="end" data-text="campaignEnd">Campaign End</label>
-        <input id="end" type="date" value="2026-11-04" required>
-
-        <label for="revenue" data-text="totalRevenue">Total Revenue</label>
-        <div class="money-input"><span class="currency-symbol">$</span><input id="revenue" type="number" value="10000" min="0" step="any" required></div>
-
-        <label for="order-value" data-text="orderValue">Avg. Order Value</label>
-        <div class="money-input"><span class="currency-symbol">$</span><input id="order-value" type="number" value="1000" min="0.01" step="any" required></div>
+        <div class="field">
+          <label for="language" data-text="language">Language</label>
+          <select id="language">
+            <option value="en">🇺🇸 English</option>
+            <option value="bg">🇧🇬 Български</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="currency" data-text="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">$ US Dollar</option>
+            <option value="EUR">€ Euro</option>
+            <option value="BGN">лв Bulgarian Lev</option>
+            <option value="GBP">£ British Pound</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="start" data-text="campaignStart">Campaign Start</label>
+          <input id="start" type="date" value="2026-05-08" required>
+        </div>
+        <div class="field">
+          <label for="end" data-text="campaignEnd">Campaign End</label>
+          <input id="end" type="date" value="2026-11-04" required>
+        </div>
+        <div class="field">
+          <label for="revenue" data-text="totalRevenue">Total Revenue</label>
+          <div class="money-input"><span class="currency-symbol">$</span><input id="revenue" type="number" value="10000" min="0" step="any" required></div>
+        </div>
+        <div class="field">
+          <label for="order-value" data-text="orderValue">Avg. Order Value</label>
+          <div class="money-input"><span class="currency-symbol">$</span><input id="order-value" type="number" value="1000" min="0.01" step="any" required></div>
+        </div>
         <p class="error" id="error" role="alert" hidden></p>
       </form>
     </aside>
