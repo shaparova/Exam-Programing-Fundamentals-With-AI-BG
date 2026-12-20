@@ -5,6 +5,8 @@ const translations = {
     prospects: 'Prospects', leads: 'Leads', customers: 'Customers',
     leadRate: 'Lead Response Rate', prospectRate: 'Prospect Response Rate',
     month: 'Month', months: 'Months', people: 'people',
+    dateFormat: 'Enter the date as DD-MMM-YYYY, for example 08-May-2026.',
+    chooseStart: 'Choose campaign start date', chooseEnd: 'Choose campaign end date',
     invalid: 'Please enter valid values and an end date after the start date.',
     zeroRate: 'Response rates must be greater than zero to calculate a forecast.',
     outOfRange: 'The forecast is too large to display. Use a campaign of at most 600 months and smaller values.'
@@ -15,6 +17,8 @@ const translations = {
     prospects: 'Потенциални клиенти', leads: 'Заинтересовани', customers: 'Клиенти',
     leadRate: 'Процент на реализация', prospectRate: 'Процент на отговор',
     month: 'Месец', months: 'Месеци', people: 'души',
+    dateFormat: 'Въведете дата във формат DD-MMM-YYYY, например 08-May-2026.',
+    chooseStart: 'Изберете начална дата на кампанията', chooseEnd: 'Изберете крайна дата на кампанията',
     invalid: 'Въведете валидни стойности и крайна дата след началната.',
     zeroRate: 'Процентите трябва да са по-големи от нула, за да се изчисли прогнозата.',
     outOfRange: 'Прогнозата е твърде голяма за показване. Използвайте кампания до 600 месеца и по-малки стойности.'
@@ -30,6 +34,29 @@ const languagePicker = $('language-picker');
 const languageToggle = $('language-toggle');
 const languageOptions = $('language-options');
 const languageButtons = [...languageOptions.querySelectorAll('button')];
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function formatDate(value) {
+  if (!value) return '';
+  const [year, month, day] = value.split('-');
+  return `${day}-${monthNames[Number(month) - 1]}-${year}`;
+}
+
+['start', 'end'].forEach((id) => {
+  const picker = $(id);
+  const display = $(`${id}-display`);
+  display.addEventListener('input', () => {
+    const match = /^(\d{2})-([a-z]{3})-(\d{4})$/i.exec(display.value);
+    const month = match ? monthNames.findIndex((name) => name.toLowerCase() === match[2].toLowerCase()) : -1;
+    const iso = month >= 0 ? `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[1]}` : '';
+    const date = new Date(`${iso}T00:00:00Z`);
+    picker.value = iso && match[3] !== '0000' && Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : '';
+  });
+  display.addEventListener('blur', () => {
+    if (picker.value) display.value = formatDate(picker.value);
+  });
+  picker.addEventListener('input', () => { display.value = formatDate(picker.value); });
+});
 
 function closeLanguageOptions() {
   languageOptions.hidden = true;
@@ -153,6 +180,8 @@ function update() {
   const language = $('language').value;
   const text = translations[language];
   document.documentElement.lang = language;
+  $('start').setAttribute('aria-label', text.chooseStart);
+  $('end').setAttribute('aria-label', text.chooseEnd);
   const selectedLanguage = languageButtons.find((button) => button.dataset.language === language);
   $('selected-language').textContent = selectedLanguage.querySelector('span').textContent;
   $('selected-flag').src = selectedLanguage.querySelector('img').src;

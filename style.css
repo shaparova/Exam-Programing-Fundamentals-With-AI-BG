@@ -116,7 +116,16 @@ body {
 .language-options button:hover, .language-options button:focus-visible, .language-options button[aria-pressed="true"] { background: #435266; }
 .language-toggle:focus-visible { outline: 2px solid #aebfd1; outline-offset: 2px; }
 .settings input:focus, .settings select:focus { border-color: #9eafc2; }
-.settings input[type="date"] { font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.date-field { position: relative; }
+.settings .date-field input[type="text"] { padding-right: 44px; font-size: 12px; }
+.date-field svg { position: absolute; top: 50%; right: 14px; width: 14px; height: 14px; transform: translateY(-50%); pointer-events: none; }
+.settings .date-field .date-picker { position: absolute; top: 0; right: 0; width: 42px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+@supports selector(input::-webkit-calendar-picker-indicator) {
+  .settings .date-field .date-picker { width: 100%; pointer-events: none; }
+  .date-picker::-webkit-calendar-picker-indicator { position: absolute; inset: 0 0 0 auto; width: 42px; height: 100%; pointer-events: auto; cursor: pointer; }
+}
+.date-field:has(.date-picker:focus-visible) input[type="text"] { outline: 2px solid #aebfd1; outline-offset: 2px; }
 .money-input { position: relative; }
 .money-input span { position: absolute; top: 12px; left: 14px; color: #8290a1; }
 .money-input input { padding-left: 29px; }
@@ -192,6 +201,7 @@ body {
   .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 15px; }
   .field + .field { margin-top: 0; }
   .settings select, .settings input, .language-toggle { height: 44px; font-size: 16px; }
+  .settings .date-field input[type="text"] { font-size: 16px; }
   .language-options button { min-height: 44px; font-size: 16px; }
   .money-input span { top: 14px; }
   .error { grid-column: 1 / -1; margin: 0; }

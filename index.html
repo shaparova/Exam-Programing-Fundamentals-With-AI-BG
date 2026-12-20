@@ -43,13 +43,22 @@
           </select>
         </div>
         <div class="field">
-          <label for="start" data-text="campaignStart">Campaign Start</label>
-          <input id="start" type="date" value="2026-05-08" required>
+          <label for="start-display" data-text="campaignStart">Campaign Start</label>
+          <div class="date-field">
+            <input id="start-display" type="text" value="08-May-2026" placeholder="DD-MMM-YYYY" aria-describedby="date-format" maxlength="11" required>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M4 9h16M5 4h14a1 1 0 0 1 1 1v14H4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="start" class="date-picker" type="date" value="2026-05-08" min="0001-01-01" max="9999-12-31" aria-label="Choose campaign start date" required>
+          </div>
         </div>
         <div class="field">
-          <label for="end" data-text="campaignEnd">Campaign End</label>
-          <input id="end" type="date" value="2026-11-04" required>
+          <label for="end-display" data-text="campaignEnd">Campaign End</label>
+          <div class="date-field">
+            <input id="end-display" type="text" value="04-Nov-2026" placeholder="DD-MMM-YYYY" aria-describedby="date-format" maxlength="11" required>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M4 9h16M5 4h14a1 1 0 0 1 1 1v14H4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="end" class="date-picker" type="date" value="2026-11-04" min="0001-01-01" max="9999-12-31" aria-label="Choose campaign end date" required>
+          </div>
         </div>
+        <span id="date-format" class="sr-only" data-text="dateFormat">Enter the date as DD-MMM-YYYY, for example 08-May-2026.</span>
         <div class="field">
           <label for="revenue" data-text="totalRevenue">Total Revenue</label>
           <div class="money-input"><span class="currency-symbol">$</span><input id="revenue" type="number" value="10000" min="0" step="any" required></div>
